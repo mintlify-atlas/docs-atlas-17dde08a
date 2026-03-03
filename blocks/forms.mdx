@@ -13,7 +13,7 @@ A comprehensive demo request form designed for enterprise sales. Validates compa
 
 ```python
 import reflex as rx
-from reflex_ui.blocks import demo_form, demo_form_dialog
+from reflex_ui.blocks.demo_form import demo_form, demo_form_dialog
 import reflex_ui as ui
 
 # As a dialog
@@ -89,7 +89,7 @@ check_if_company_email("user@gmail.com")    # False
 
 ```python
 import reflex as rx
-from reflex_ui.blocks import demo_form_dialog
+from reflex_ui.blocks.demo_form import demo_form_dialog
 import reflex_ui as ui
 
 def custom_demo_form():
@@ -112,7 +112,7 @@ A user onboarding form for collecting initial user information during free trial
 
 ```python
 import reflex as rx
-from reflex_ui.blocks import intro_form, intro_form_dialog
+from reflex_ui.blocks.intro_form import intro_form, intro_form_dialog
 import reflex_ui as ui
 
 class FormState(rx.State):
@@ -194,7 +194,7 @@ The intro form includes:
 
 ```python
 import reflex as rx
-from reflex_ui.blocks import intro_form_dialog
+from reflex_ui.blocks.intro_form import intro_form_dialog
 import reflex_ui as ui
 
 class OnboardingState(rx.State):
