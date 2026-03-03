@@ -1,0 +1,167 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Reflex UI",
+  "projectDescription": "A set of reusable UI components built on top of Base UI and Tailwind for Reflex applications",
+  "theme": "palm",
+  "primaryColor": "#5646ED",
+  "lightColor": "#8B7FF4",
+  "darkColor": "#3E2FD9",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/overview",
+              "concepts/styling",
+              "concepts/theming"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/overview",
+              "components/button",
+              "components/card",
+              "components/input",
+              "components/select",
+              "components/checkbox",
+              "components/switch",
+              "components/slider",
+              "components/accordion",
+              "components/dialog",
+              "components/drawer",
+              "components/popover",
+              "components/tooltip",
+              "components/tabs",
+              "components/avatar",
+              "components/badge",
+              "components/menu",
+              "components/navigation-menu",
+              "components/context-menu",
+              "components/collapsible",
+              "components/scroll-area",
+              "components/skeleton",
+              "components/textarea",
+              "components/toggle",
+              "components/toggle-group",
+              "components/link",
+              "components/gradient-profile",
+              "components/preview-card",
+              "components/theme-switcher"
+            ]
+          },
+          {
+            "group": "Icons",
+            "pages": [
+              "icons/overview",
+              "icons/hugeicons",
+              "icons/simple-icons"
+            ]
+          },
+          {
+            "group": "Blocks",
+            "pages": [
+              "blocks/overview",
+              "blocks/forms",
+              "blocks/integrations",
+              "blocks/telemetry"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "utilities/cn"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Components API",
+            "pages": [
+              "api/button",
+              "api/card",
+              "api/input",
+              "api/select",
+              "api/checkbox",
+              "api/switch",
+              "api/slider",
+              "api/accordion",
+              "api/dialog",
+              "api/drawer",
+              "api/popover",
+              "api/tooltip",
+              "api/tabs",
+              "api/avatar",
+              "api/badge"
+            ]
+          },
+          {
+            "group": "Icons API",
+            "pages": [
+              "api/hugeicon",
+              "api/simple-icon"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "28+ pre-built UI components with Tailwind CSS styling",
+    "Built on Reflex framework and Base UI components",
+    "Icon libraries integration (HugeIcons and Simple Icons)",
+    "Pre-built blocks for forms, integrations, and telemetry",
+    "Theme switching and dark mode support",
+    "Utility functions for Tailwind class merging",
+    "TypeScript-style type hints for component props",
+    "Customizable variants and sizes for components"
+  ],
+  "publicApiSurface": [
+    "reflex_ui.button",
+    "reflex_ui.card",
+    "reflex_ui.input",
+    "reflex_ui.select",
+    "reflex_ui.checkbox",
+    "reflex_ui.switch",
+    "reflex_ui.slider",
+    "reflex_ui.accordion",
+    "reflex_ui.dialog",
+    "reflex_ui.drawer",
+    "reflex_ui.popover",
+    "reflex_ui.tooltip",
+    "reflex_ui.tabs",
+    "reflex_ui.avatar",
+    "reflex_ui.badge",
+    "reflex_ui.menu",
+    "reflex_ui.navigation_menu",
+    "reflex_ui.context_menu",
+    "reflex_ui.collapsible",
+    "reflex_ui.scroll_area",
+    "reflex_ui.skeleton",
+    "reflex_ui.textarea",
+    "reflex_ui.toggle",
+    "reflex_ui.toggle_group",
+    "reflex_ui.link",
+    "reflex_ui.gradient_profile",
+    "reflex_ui.preview_card",
+    "reflex_ui.theme_switcher",
+    "reflex_ui.components.icons.hi",
+    "reflex_ui.components.icons.icon",
+    "reflex_ui.components.icons.simple_icon",
+    "reflex_ui.utils.cn"
+  ]
+}
