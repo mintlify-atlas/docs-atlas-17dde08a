@@ -1,0 +1,201 @@
+---
+title: Checkbox
+description: Toggle checkbox component for binary selections with label support
+---
+
+The Checkbox component provides an accessible checkbox input with optional label and customizable indicator.
+
+## Basic Usage
+
+```python
+import reflex_ui as ui
+
+ui.checkbox(label="Accept terms and conditions")
+```
+
+## With Label
+
+```python
+ui.checkbox(
+    label="Send me notifications",
+    on_checked_change=lambda checked: rx.toast.info(f"Checked: {checked}")
+)
+```
+
+<ParamField path="label" type="str | Component">
+  Label text displayed next to the checkbox
+</ParamField>
+
+## Controlled State
+
+```python
+class FormState(rx.State):
+    agreed: bool = False
+
+ui.checkbox(
+    label="I agree to the terms",
+    checked=FormState.agreed,
+    on_checked_change=FormState.set_agreed
+)
+```
+
+## Event Handlers
+
+```python
+ui.checkbox(
+    label="Click me",
+    on_checked_change=lambda value: rx.toast.success(f"Value: {value}")
+)
+```
+
+## Props Reference
+
+<ParamField path="checked" type="bool | Var[bool]">
+  Current checked state (controlled)
+</ParamField>
+
+<ParamField path="default_checked" type="bool" default="False">
+  Initial checked state (uncontrolled)
+</ParamField>
+
+<ParamField path="on_checked_change" type="EventHandler[bool]">
+  Event fired when checkbox is toggled
+</ParamField>
+
+<ParamField path="disabled" type="bool" default="False">
+  Disables checkbox interaction
+</ParamField>
+
+<ParamField path="required" type="bool" default="False">
+  Makes checkbox required for form submission
+</ParamField>
+
+<ParamField path="read_only" type="bool" default="False">
+  Prevents changing the checkbox state
+</ParamField>
+
+<ParamField path="name" type="str">
+  Form field name for submission
+</ParamField>
+
+<ParamField path="value" type="str">
+  Value submitted when checkbox is checked
+</ParamField>
+
+<ParamField path="indeterminate" type="bool" default="False">
+  Shows an indeterminate state (neither checked nor unchecked)
+</ParamField>
+
+<ParamField path="class_name" type="str">
+  Additional CSS classes for styling
+</ParamField>
+
+## Indeterminate State
+
+Useful for "select all" scenarios:
+
+```python
+ui.checkbox(
+    label="Select All",
+    indeterminate=State.some_checked,
+    checked=State.all_checked,
+    on_checked_change=State.toggle_all
+)
+```
+
+## Without Label
+
+```python
+ui.checkbox(
+    checked=State.enabled,
+    on_checked_change=State.set_enabled
+)
+```
+
+## Compositional API
+
+For custom layouts:
+
+```python
+ui.checkbox.root(
+    ui.checkbox.indicator(),
+    checked=State.checked,
+    on_checked_change=State.set_checked
+)
+```
+
+## Custom Indicator
+
+```python
+ui.checkbox.root(
+    ui.checkbox.indicator(
+        ui.icon("CheckIcon", size=12)
+    )
+)
+```
+
+## Real Example
+
+From demo at `demo/demo.py:30`:
+
+```python
+ui.checkbox(
+    label="Click me",
+    on_checked_change=lambda value: rx.toast.success(f"Value: {value}")
+)
+```
+
+## Checkbox Components
+
+### checkbox.root
+
+The clickable checkbox element.
+
+```python
+ui.checkbox.root(
+    ui.checkbox.indicator(),
+    checked=True
+)
+```
+
+### checkbox.indicator
+
+The visual checkmark indicator (auto-includes tick icon).
+
+```python
+ui.checkbox.indicator()  # Uses default tick icon
+ui.checkbox.indicator(ui.icon("CustomIcon"))  # Custom icon
+```
+
+## Styling Classes
+
+Access predefined styles via `ui.checkbox.class_names`:
+
+- `ROOT`: Checkbox box styles with states
+- `INDICATOR`: Checkmark indicator styles
+- `LABEL`: Label text styles
+- `CONTAINER`: Wrapper container styles
+
+## Form Integration
+
+```python
+rx.form(
+    ui.checkbox(
+        label="Subscribe to newsletter",
+        name="subscribe",
+        value="yes",
+        required=True
+    ),
+    on_submit=handle_submit
+)
+```
+
+## Implementation Details
+
+From source code at `reflex_ui/components/base/checkbox.py:102`:
+
+- Built on Base UI Checkbox primitives
+- High-level wrapper automatically creates root + indicator
+- When label provided, wraps in Label element
+- Default indicator is tick icon from HugeIcon library
+- Fully keyboard accessible with Space key toggle

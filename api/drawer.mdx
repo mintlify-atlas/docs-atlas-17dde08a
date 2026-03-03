@@ -1,0 +1,262 @@
+---
+title: Drawer
+description: API reference for the Drawer component
+---
+
+## Import
+
+```python
+from reflex_ui import drawer
+```
+
+## Description
+
+A drawer (side panel) component that slides in from the edge of the screen. Based on the Vaul library, it provides a smooth sliding animation and supports multiple directions.
+
+## High-Level API
+
+```python
+drawer(
+    trigger=button("Open Drawer"),
+    title="Drawer Title",
+    description="Drawer description",
+    content="Drawer content"
+)
+```
+
+### Props
+
+<ParamField path="trigger" type="Component | None">
+  Component that triggers the drawer when clicked
+</ParamField>
+
+<ParamField path="title" type="str | Component | None">
+  The drawer title
+</ParamField>
+
+<ParamField path="description" type="str | Component | None">
+  Description text shown below the title
+</ParamField>
+
+<ParamField path="content" type="str | Component | None">
+  Main content area of the drawer
+</ParamField>
+
+<ParamField path="default_open" type="bool">
+  Initial open state when uncontrolled
+</ParamField>
+
+<ParamField path="open" type="Var[bool] | bool">
+  Current open state for controlled usage
+</ParamField>
+
+<ParamField path="modal" type="bool" default="True">
+  When false, allows interaction outside the drawer without closing it
+</ParamField>
+
+<ParamField path="direction" type="Literal['top', 'bottom', 'left', 'right']" default="'bottom'">
+  Direction from which the drawer slides in
+</ParamField>
+
+<ParamField path="dismissible" type="bool" default="True">
+  When false, prevents closing via dragging, clicking outside, or pressing Esc
+</ParamField>
+
+<ParamField path="handle_only" type="bool" default="False">
+  When true, dragging only works on the handle element
+</ParamField>
+
+<ParamField path="container" type="str">
+  Container element selector. Defaults to document.body
+</ParamField>
+
+<ParamField path="reposition_inputs" type="bool" default="True">
+  Whether to reposition inputs when drawer opens
+</ParamField>
+
+<ParamField path="snap_points" type="Sequence[str | float]">
+  Array of snap points as percentages (0-100) or px values
+</ParamField>
+
+<ParamField path="active_snap_point" type="bool">
+  Current active snap point
+</ParamField>
+
+<ParamField path="fade_from_index" type="int">
+  Snap point index from which to apply overlay fade
+</ParamField>
+
+<ParamField path="snap_to_sequential_point" type="bool">
+  Whether to snap to sequential points
+</ParamField>
+
+### Event Handlers
+
+<ParamField path="on_open_change" type="EventHandler[bool]">
+  Fires when drawer opens or closes
+</ParamField>
+
+<ParamField path="on_animation_end" type="EventHandler[bool]">
+  Triggered after open/close animation ends. Receives final open state
+</ParamField>
+
+<ParamField path="set_active_snap_point" type="EventHandler[int]">
+  Function to set the active snap point by index
+</ParamField>
+
+## Compositional API
+
+### drawer.root()
+
+Root component containing all drawer parts.
+
+<ParamField path="default_open" type="bool">
+  Initial open state
+</ParamField>
+
+<ParamField path="open" type="Var[bool] | bool">
+  Controlled open state
+</ParamField>
+
+<ParamField path="modal" type="bool">
+  Modal behavior
+</ParamField>
+
+<ParamField path="direction" type="Literal['top', 'bottom', 'left', 'right']">
+  Slide direction
+</ParamField>
+
+<ParamField path="dismissible" type="bool">
+  Whether drawer can be dismissed
+</ParamField>
+
+<ParamField path="handle_only" type="bool">
+  Restrict dragging to handle only
+</ParamField>
+
+<ParamField path="container" type="str">
+  Container element
+</ParamField>
+
+<ParamField path="reposition_inputs" type="bool">
+  Input repositioning
+</ParamField>
+
+<ParamField path="snap_points" type="Sequence[str | float]">
+  Snap point positions
+</ParamField>
+
+<ParamField path="active_snap_point" type="bool">
+  Active snap point
+</ParamField>
+
+<ParamField path="fade_from_index" type="int">
+  Fade start index
+</ParamField>
+
+<ParamField path="snap_to_sequential_point" type="bool">
+  Sequential snapping
+</ParamField>
+
+### drawer.trigger()
+
+Button that opens the drawer.
+
+<ParamField path="as_child" type="bool" default="False">
+  Render trigger as child element
+</ParamField>
+
+<ParamField path="render_" type="Component">
+  Custom component to render
+</ParamField>
+
+### drawer.portal()
+
+Portals drawer into the body.
+
+### drawer.overlay()
+
+Layer that covers the inert portion of the view.
+
+<ParamField path="as_child" type="bool" default="False">
+  Render as child element
+</ParamField>
+
+### drawer.content()
+
+Container for drawer contents.
+
+<ParamField path="as_child" type="bool" default="False">
+  Render as child element
+</ParamField>
+
+### drawer.close()
+
+Button that closes the drawer.
+
+<ParamField path="as_child" type="bool" default="False">
+  Render as child element
+</ParamField>
+
+### drawer.title()
+
+Accessible title announced when drawer opens.
+
+<ParamField path="as_child" type="bool" default="False">
+  Render as child element
+</ParamField>
+
+### drawer.description()
+
+Accessible description announced when drawer opens.
+
+<ParamField path="as_child" type="bool" default="False">
+  Render as child element
+</ParamField>
+
+### drawer.handle()
+
+Optional handle for dragging the drawer.
+
+## Class Names
+
+Access default class names via `drawer.class_names`:
+
+- `ROOT`: Root container styling
+- `TRIGGER`: Trigger button styling
+- `PORTAL`: Portal styling
+- `CONTENT`: Content container styling
+- `OVERLAY`: Overlay background styling
+- `CLOSE`: Close button styling
+- `TITLE`: Title text styling
+- `DESCRIPTION`: Description text styling
+- `HANDLE`: Drag handle styling
+
+## Example
+
+```python
+import reflex as rx
+from reflex_ui import drawer, button
+
+def my_component():
+    return drawer.root(
+        drawer.trigger(
+            render_=button("Open Menu", variant="outline")
+        ),
+        drawer.portal(
+            drawer.overlay(),
+            drawer.content(
+                drawer.title("Navigation"),
+                drawer.description("Site navigation menu"),
+                rx.box(
+                    rx.text("Menu content here"),
+                    padding="4"
+                ),
+                drawer.close(
+                    button("Close", variant="ghost")
+                )
+            )
+        ),
+        direction="left"
+    )
+```

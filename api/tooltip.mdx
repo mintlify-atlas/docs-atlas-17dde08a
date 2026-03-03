@@ -1,0 +1,315 @@
+---
+title: Tooltip
+description: API reference for the Tooltip component
+---
+
+## Import
+
+```python
+from reflex_ui import tooltip
+```
+
+## Description
+
+A tooltip component that displays helpful text when hovering over or focusing on an element. Supports advanced positioning with collision detection and cursor tracking.
+
+## High-Level API
+
+```python
+tooltip(
+    button("Hover me"),
+    content="Helpful tooltip text"
+)
+```
+
+The first positional argument is the trigger component, and the `content` parameter specifies what to display in the tooltip.
+
+### Props
+
+<ParamField path="trigger" type="Component" required>
+  Component that triggers the tooltip (first positional argument)
+</ParamField>
+
+<ParamField path="content" type="str | Component">
+  Content to display in the tooltip
+</ParamField>
+
+<ParamField path="open" type="Var[bool] | bool">
+  Whether tooltip is currently open (controlled)
+</ParamField>
+
+<ParamField path="default_open" type="bool" default="False">
+  Initial open state (uncontrolled)
+</ParamField>
+
+<ParamField path="disabled" type="bool" default="False">
+  Disable the tooltip
+</ParamField>
+
+<ParamField path="track_cursor_axis" type="Literal['none', 'x', 'y', 'bottom']" default="'none'">
+  Which axis the tooltip should track the cursor on
+</ParamField>
+
+<ParamField path="disable_hoverable_popup" type="bool" default="True">
+  When true, popup closes when pointer leaves trigger even if it moves to popup
+</ParamField>
+
+#### Timing Props
+
+<ParamField path="delay" type="int" default="0">
+  Delay in ms before tooltip opens on hover
+</ParamField>
+
+<ParamField path="close_delay" type="int" default="0">
+  Delay in ms before closing tooltip after hover ends
+</ParamField>
+
+#### Positioning Props
+
+<ParamField path="side" type="Literal['top', 'right', 'bottom', 'left', 'inline-start', 'inline-end']" default="'top'">
+  Which side of trigger to position against
+</ParamField>
+
+<ParamField path="align" type="Literal['start', 'center', 'end']" default="'center'">
+  How to align relative to the side
+</ParamField>
+
+<ParamField path="side_offset" type="int" default="8">
+  Distance between trigger and tooltip in pixels
+</ParamField>
+
+<ParamField path="align_offset" type="int" default="0">
+  Offset along alignment axis in pixels
+</ParamField>
+
+<ParamField path="arrow_padding" type="int" default="5">
+  Minimum distance between arrow and tooltip edges
+</ParamField>
+
+<ParamField path="anchor" type="str">
+  Element selector to position against (defaults to trigger)
+</ParamField>
+
+<ParamField path="collision_boundary" type="str" default="'clipping-ancestors'">
+  Boundary element for collision detection
+</ParamField>
+
+<ParamField path="collision_padding" type="int" default="5">
+  Padding from collision boundary
+</ParamField>
+
+<ParamField path="sticky" type="bool" default="False">
+  Maintain position after anchor scrolls out of view
+</ParamField>
+
+<ParamField path="position_method" type="Literal['absolute', 'fixed']" default="'absolute'">
+  CSS position property to use
+</ParamField>
+
+<ParamField path="disable_anchor_tracking" type="bool" default="False">
+  Disable tracking anchor's layout shifts
+</ParamField>
+
+<ParamField path="collision_avoidance" type="str | dict[str, str]">
+  Strategy for handling collisions
+</ParamField>
+
+#### Portal Props
+
+<ParamField path="container" type="str">
+  Parent element selector for portal
+</ParamField>
+
+<ParamField path="keep_mounted" type="bool" default="False">
+  Keep portal mounted when hidden
+</ParamField>
+
+### Event Handlers
+
+<ParamField path="on_open_change" type="EventHandler[bool]">
+  Called when tooltip opens or closes
+</ParamField>
+
+<ParamField path="on_open_change_complete" type="EventHandler[bool]">
+  Called after animations complete
+</ParamField>
+
+## Compositional API
+
+### tooltip.provider()
+
+Provider for managing multiple tooltips.
+
+<ParamField path="delay" type="int">
+  Default open delay in ms for all tooltips
+</ParamField>
+
+<ParamField path="close_delay" type="int">
+  Default close delay in ms
+</ParamField>
+
+<ParamField path="timeout" type="int" default="400">
+  Time window in ms where another tooltip opens instantly after closing previous one
+</ParamField>
+
+### tooltip.root()
+
+Root container for a tooltip.
+
+<ParamField path="open" type="Var[bool] | bool">
+  Controlled open state
+</ParamField>
+
+<ParamField path="default_open" type="bool">
+  Initial open state
+</ParamField>
+
+<ParamField path="track_cursor_axis" type="Literal['none', 'x', 'y', 'bottom']">
+  Cursor tracking axis
+</ParamField>
+
+<ParamField path="disabled" type="bool">
+  Disable tooltip
+</ParamField>
+
+<ParamField path="disable_hoverable_popup" type="bool">
+  Disable hoverable popup behavior
+</ParamField>
+
+### tooltip.trigger()
+
+Element that triggers the tooltip.
+
+<ParamField path="delay" type="int" default="300">
+  Open delay in ms
+</ParamField>
+
+<ParamField path="close_delay" type="int" default="0">
+  Close delay in ms
+</ParamField>
+
+<ParamField path="render_" type="Component">
+  Custom trigger component
+</ParamField>
+
+### tooltip.portal()
+
+Portals tooltip to different DOM location.
+
+<ParamField path="container" type="str">
+  Parent element selector
+</ParamField>
+
+<ParamField path="keep_mounted" type="bool">
+  Keep mounted when hidden
+</ParamField>
+
+### tooltip.positioner()
+
+Positions tooltip relative to trigger.
+
+<ParamField path="align" type="Literal['start', 'center', 'end']">
+  Alignment
+</ParamField>
+
+<ParamField path="align_offset" type="int">
+  Alignment offset
+</ParamField>
+
+<ParamField path="side" type="Literal['top', 'right', 'bottom', 'left', 'inline-start', 'inline-end']">
+  Side to align to
+</ParamField>
+
+<ParamField path="side_offset" type="int">
+  Distance from trigger
+</ParamField>
+
+<ParamField path="arrow_padding" type="int">
+  Arrow padding
+</ParamField>
+
+<ParamField path="anchor" type="str">
+  Anchor element
+</ParamField>
+
+<ParamField path="collision_boundary" type="str">
+  Collision boundary
+</ParamField>
+
+<ParamField path="collision_padding" type="int">
+  Boundary padding
+</ParamField>
+
+<ParamField path="sticky" type="bool">
+  Sticky positioning
+</ParamField>
+
+<ParamField path="position_method" type="Literal['absolute', 'fixed']">
+  Position method
+</ParamField>
+
+<ParamField path="disable_anchor_tracking" type="bool">
+  Disable anchor tracking
+</ParamField>
+
+<ParamField path="collision_avoidance" type="str | dict[str, str]">
+  Collision strategy
+</ParamField>
+
+<ParamField path="render_" type="Component">
+  Custom positioner
+</ParamField>
+
+### tooltip.popup()
+
+Container for tooltip content.
+
+<ParamField path="render_" type="Component">
+  Custom popup component
+</ParamField>
+
+### tooltip.arrow()
+
+Arrow pointing to trigger.
+
+## Class Names
+
+Access default class names via `tooltip.class_names`:
+
+- `TRIGGER`: Trigger element styling
+- `POPUP`: Popup container styling
+- `ARROW`: Arrow element styling
+
+## Example
+
+```python
+import reflex as rx
+from reflex_ui import tooltip, button
+
+def my_component():
+    return rx.box(
+        # Simple tooltip
+        tooltip(
+            button("Help", variant="outline"),
+            content="Click for more information"
+        ),
+        
+        # Advanced tooltip with custom positioning
+        tooltip.root(
+            tooltip.trigger(
+                render_=button("Info", size="icon-sm")
+            ),
+            tooltip.portal(
+                tooltip.positioner(
+                    tooltip.popup(
+                        tooltip.arrow(),
+                        rx.text("Detailed information here")
+                    ),
+                    side="right",
+                    side_offset=10
+                )
+            ),
+            delay=500
+        )
+    )
+```

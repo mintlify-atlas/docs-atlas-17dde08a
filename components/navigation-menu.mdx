@@ -1,0 +1,194 @@
+---
+title: Navigation Menu
+description: Accessible navigation menu with hover interactions and nested content
+---
+
+The Navigation Menu component provides an accessible navigation pattern with support for hover interactions, keyboard navigation, and rich nested content.
+
+## Basic Usage
+
+```python
+import reflex_ui as ui
+
+ui.navigation_menu.root(
+    ui.navigation_menu.list(
+        ui.navigation_menu.item(
+            ui.navigation_menu.trigger("Products"),
+            ui.navigation_menu.portal(
+                ui.navigation_menu.positioner(
+                    ui.navigation_menu.popup(
+                        ui.navigation_menu.viewport(
+                            ui.navigation_menu.content(
+                                ui.navigation_menu.link("Product 1", href="/product-1"),
+                                ui.navigation_menu.link("Product 2", href="/product-2"),
+                            )
+                        )
+                    )
+                )
+            ),
+            value="products"
+        ),
+        ui.navigation_menu.item(
+            ui.navigation_menu.link("About", href="/about")
+        ),
+    )
+)
+```
+
+## Component Structure
+
+### Navigation Menu Root
+
+Groups all parts of the navigation menu:
+
+```python
+ui.navigation_menu.root(
+    value="products",  # Controlled value
+    on_value_change=lambda val: rx.toast(f"Selected: {val}"),
+    orientation="horizontal",
+    delay=50,
+    close_delay=50
+)
+```
+
+### Navigation Menu Item
+
+Individual navigation items:
+
+```python
+ui.navigation_menu.item(
+    ui.navigation_menu.trigger("Features"),
+    ui.navigation_menu.content(
+        # Content here
+    ),
+    value="features"
+)
+```
+
+### Navigation Menu Trigger
+
+Button that opens the popup:
+
+```python
+ui.navigation_menu.trigger(
+    "Products",
+    ui.navigation_menu.icon(
+        ui.icon("ChevronDownIcon")
+    ),
+    disabled=False
+)
+```
+
+### Navigation Menu Content
+
+Container for the menu content:
+
+```python
+ui.navigation_menu.content(
+    ui.navigation_menu.link("Feature 1", href="/feature-1"),
+    ui.navigation_menu.link("Feature 2", href="/feature-2"),
+    keep_mounted=False
+)
+```
+
+### Navigation Menu Link
+
+Link items within the menu:
+
+```python
+ui.navigation_menu.link(
+    "Documentation",
+    href="/docs",
+    active=True
+)
+```
+
+## Props Reference
+
+### Root Props
+
+<ParamField path="value" type="str">
+  The controlled value of the item that should be currently open
+</ParamField>
+
+<ParamField path="default_value" type="str">
+  The uncontrolled value of the item initially selected
+</ParamField>
+
+<ParamField path="on_value_change" type="EventHandler">
+  Callback fired when the value changes
+</ParamField>
+
+<ParamField path="orientation" type="Literal['horizontal', 'vertical']" default="horizontal">
+  The orientation of the navigation menu
+</ParamField>
+
+<ParamField path="delay" type="int" default="50">
+  How long to wait before opening the navigation menu in milliseconds
+</ParamField>
+
+<ParamField path="close_delay" type="int" default="50">
+  How long to wait before closing the navigation menu in milliseconds
+</ParamField>
+
+### Item Props
+
+<ParamField path="value" type="str">
+  Unique value identifying this item
+</ParamField>
+
+### Trigger Props
+
+<ParamField path="disabled" type="bool" default="False">
+  Whether the component should ignore user interaction
+</ParamField>
+
+### Content Props
+
+<ParamField path="keep_mounted" type="bool" default="False">
+  Whether to keep the HTML element in the DOM while the content is hidden
+</ParamField>
+
+### Link Props
+
+<ParamField path="active" type="bool">
+  Whether this link is currently active
+</ParamField>
+
+### Positioning Props
+
+<ParamField path="side" type="Literal['top', 'right', 'bottom', 'left']" default="bottom">
+  Which side of the anchor to align the content against
+</ParamField>
+
+<ParamField path="align" type="Literal['start', 'center', 'end']" default="center">
+  How to align the popup relative to the specified side
+</ParamField>
+
+<ParamField path="side_offset" type="int" default="10">
+  Distance between the anchor and the content in pixels
+</ParamField>
+
+<ParamField path="sticky" type="bool" default="False">
+  Whether to maintain the content in the viewport after scrolling
+</ParamField>
+
+## Styling
+
+From source code at `reflex_ui/components/base/navigation_menu.py:19-34`:
+
+- Root has rounded corners and secondary background
+- List uses flex layout with minimal width
+- Trigger includes hover and active states with focus ring
+- Content has smooth transitions with activation direction support
+- Link items have hover states and focus rings
+
+## Implementation Details
+
+From source code at `reflex_ui/components/base/navigation_menu.py:48-82`:
+
+- Built on accessible navigation patterns
+- Supports keyboard navigation with arrow keys
+- Automatic focus management
+- Smooth animations with configurable delays
+- Portal support for proper z-index layering

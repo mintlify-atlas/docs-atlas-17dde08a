@@ -1,0 +1,119 @@
+---
+title: Link
+description: Navigation link component with variants and optional icons
+---
+
+The Link component provides a styled navigation link with support for different visual variants, sizes, and optional icons.
+
+## Basic Usage
+
+```python
+import reflex_ui as ui
+
+ui.link("Visit our docs", to="/docs")
+```
+
+## Variants
+
+Links come in 2 visual styles:
+
+```python
+ui.link("Primary Link", to="/page", variant="primary")
+ui.link("Secondary Link", to="/page", variant="secondary")  # Default
+```
+
+<ParamField path="variant" type="Literal['primary', 'secondary']" default="secondary">
+  The visual style variant of the link. **Primary** uses the primary color, **Secondary** uses the secondary color.
+</ParamField>
+
+## Sizes
+
+```python
+ui.link("Extra Small", to="/page", size="xs")
+ui.link("Small", to="/page", size="sm")  # Default
+ui.link("Medium", to="/page", size="md")
+ui.link("Large", to="/page", size="lg")
+ui.link("Extra Large", to="/page", size="xl")
+```
+
+<ParamField path="size" type="Literal['xs', 'sm', 'md', 'lg', 'xl']" default="sm">
+  The size of the link text
+</ParamField>
+
+## With Icon
+
+```python
+ui.link(
+    "External Link",
+    to="https://example.com",
+    show_icon=True
+)
+```
+
+<ParamField path="show_icon" type="bool" default="False">
+  Whether to display a link icon that appears on hover
+</ParamField>
+
+## External Links
+
+```python
+ui.link(
+    "GitHub",
+    to="https://github.com",
+    show_icon=True
+)
+```
+
+## Navigation Links
+
+```python
+rx.hstack(
+    ui.link("Home", to="/"),
+    ui.link("About", to="/about"),
+    ui.link("Contact", to="/contact"),
+    spacing="1.5rem"
+)
+```
+
+## In Navigation Menu
+
+```python
+rx.vstack(
+    ui.link("Dashboard", to="/dashboard", variant="primary"),
+    ui.link("Settings", to="/settings"),
+    ui.link("Profile", to="/profile"),
+    ui.link("Help", to="/help"),
+    align_items="flex-start",
+    spacing="0.5rem"
+)
+```
+
+## Props Reference
+
+<ParamField path="to" type="str" required>
+  The page or URL to navigate to. Can be an internal path (e.g., `/about`) or external URL (e.g., `https://example.com`).
+</ParamField>
+
+<ParamField path="class_name" type="str">
+  Additional CSS classes for styling
+</ParamField>
+
+## Styling
+
+From source code at `reflex_ui/components/base/link.py:15-19`:
+
+- **Base**: Medium font weight, underline on hover, fitted width
+- **Icon**: Positioned absolute, appears on hover with opacity transition
+- Size variants control text size (xs through xl)
+- Variant determines the color (primary or secondary color scale)
+
+## Implementation Details
+
+From source code at `reflex_ui/components/base/link.py:37-105`:
+
+- Extends React Router's `Link` component
+- Automatically validates variant and size at creation
+- Icon appears 1.25rem to the right on hover
+- Uses the LinkSquare02Icon from HugeIcon
+- Supports all React Router Link props
+- Underline offset for better visual spacing

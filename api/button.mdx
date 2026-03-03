@@ -1,0 +1,174 @@
+---
+title: Button
+description: API reference for the Reflex UI Button component
+---
+
+## Import
+
+```python
+from reflex_ui import button
+```
+
+## Description
+
+A custom button component with variants, sizes, and loading state support.
+
+## Basic Usage
+
+```python
+button("Click me")
+button("Primary", variant="primary", size="md")
+button("Loading", loading=True)
+```
+
+## Props
+
+<ParamField path="variant" type="Literal['primary', 'destructive', 'outline', 'secondary', 'ghost', 'link', 'dark'] | Var[...]" default="primary">
+  Button variant that controls the visual style.
+</ParamField>
+
+<ParamField path="size" type="Literal['xs', 'sm', 'md', 'lg', 'xl', 'icon-xs', 'icon-sm', 'icon-md', 'icon-lg', 'icon-xl'] | Var[...]" default="md">
+  Button size. Use `icon-*` variants for icon-only buttons.
+</ParamField>
+
+<ParamField path="loading" type="Var[bool] | bool" default="False">
+  Whether the button is in a loading state. Shows a spinner icon when true.
+</ParamField>
+
+<ParamField path="disabled" type="Var[bool] | bool" default="False">
+  Whether the button is disabled.
+</ParamField>
+
+<ParamField path="type" type="Literal['button', 'reset', 'submit'] | Var[...]" default="button">
+  The type attribute of the button element.
+</ParamField>
+
+<ParamField path="auto_focus" type="Var[bool] | bool">
+  Whether the button should automatically receive focus.
+</ParamField>
+
+<ParamField path="form" type="Var[str] | str">
+  Associates the button with a form element.
+</ParamField>
+
+<ParamField path="name" type="Var[str] | str">
+  Name of the button for form submission.
+</ParamField>
+
+<ParamField path="value" type="Var[float | int | str] | float | int | str">
+  Value of the button for form submission.
+</ParamField>
+
+## Variants
+
+### Available Variants
+
+- `primary` - Primary action button (default)
+- `destructive` - Destructive/danger action button
+- `outline` - Outlined button
+- `secondary` - Secondary action button
+- `ghost` - Minimal ghost button
+- `link` - Link-styled button
+- `dark` - Dark background button
+
+### Variant Classes
+
+```python
+BUTTON_VARIANTS = {
+    "variant": {
+        "primary": "bg-primary-9 text-primary-contrast hover:bg-primary-10",
+        "destructive": "bg-destructive-9 hover:bg-destructive-10 text-primary-contrast",
+        "outline": "border border-secondary-a4 bg-secondary-1 hover:bg-secondary-3 text-secondary-12",
+        "secondary": "bg-secondary-4 text-secondary-12 hover:bg-secondary-5",
+        "ghost": "hover:bg-secondary-3 text-secondary-11",
+        "link": "text-secondary-12 underline-offset-4 hover:underline",
+        "dark": "bg-secondary-12 text-secondary-1 hover:bg-secondary-12/80",
+    }
+}
+```
+
+## Sizes
+
+### Available Sizes
+
+- `xs` - Extra small (h-7)
+- `sm` - Small (h-8)
+- `md` - Medium (h-9, default)
+- `lg` - Large (h-10)
+- `xl` - Extra large (h-12)
+- `icon-xs` through `icon-xl` - Square icon buttons
+
+### Size Classes
+
+```python
+BUTTON_VARIANTS = {
+    "size": {
+        "xs": "px-1.5 h-7 rounded-ui-xs gap-1.5",
+        "sm": "px-2 h-8 rounded-ui-sm gap-2",
+        "md": "px-2.5 h-9 rounded-ui-md gap-2",
+        "lg": "px-3 h-10 rounded-ui-lg gap-2.5",
+        "xl": "px-3.5 h-12 rounded-ui-xl gap-3",
+        "icon-xs": "size-7 rounded-ui-xs",
+        "icon-sm": "size-8 rounded-ui-sm",
+        "icon-md": "size-9 rounded-ui-md",
+        "icon-lg": "size-10 rounded-ui-lg",
+        "icon-xl": "size-12 rounded-ui-xl",
+    }
+}
+```
+
+## Event Handlers
+
+<ParamField path="on_click" type="EventType[()] | EventType[PointerEventInfo]">
+  Fired when the button is clicked.
+</ParamField>
+
+<ParamField path="on_blur" type="EventType[()]">
+  Fired when the button loses focus.
+</ParamField>
+
+<ParamField path="on_focus" type="EventType[()]">
+  Fired when the button receives focus.
+</ParamField>
+
+<ParamField path="on_mouse_enter" type="EventType[()]">
+  Fired when the mouse enters the button.
+</ParamField>
+
+<ParamField path="on_mouse_leave" type="EventType[()]">
+  Fired when the mouse leaves the button.
+</ParamField>
+
+## Styling
+
+### Default Class Name
+
+```python
+DEFAULT_CLASS_NAME = "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:border disabled:border-secondary-4/80 disabled:bg-secondary-3 disabled:text-secondary-8 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 cursor-pointer box-border"
+```
+
+### Custom Styling
+
+```python
+button("Custom", class_name="custom-class")
+```
+
+## Method Signature
+
+```python
+@classmethod
+def create(
+    cls,
+    *children,
+    variant: Literal["dark", "destructive", "ghost", "link", "outline", "primary", "secondary"] | Var[...] | None = None,
+    size: Literal["icon-lg", "icon-md", "icon-sm", "icon-xl", "icon-xs", "lg", "md", "sm", "xl", "xs"] | Var[...] | None = None,
+    loading: Var[bool] | bool | None = None,
+    disabled: Var[bool] | bool | None = None,
+    type: Literal["button", "reset", "submit"] | Var[...] | None = None,
+    **props
+) -> Button
+```
+
+## Return Type
+
+`Button` - Returns a Button component instance that extends BaseButton.

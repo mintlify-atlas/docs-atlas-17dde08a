@@ -1,0 +1,191 @@
+---
+title: Switch
+description: API reference for the Reflex UI Switch component
+---
+
+## Import
+
+```python
+from reflex_ui import switch
+```
+
+## Description
+
+A switch component for toggling between on/off states, represented as a sliding toggle button.
+
+## Basic Usage
+
+```python
+switch()
+switch(checked=State.enabled, on_checked_change=State.set_enabled)
+switch(default_checked=True, disabled=False)
+```
+
+## Props
+
+<ParamField path="checked" type="Var[bool] | bool">
+  Whether the switch is currently active (controlled).
+</ParamField>
+
+<ParamField path="default_checked" type="Var[bool] | bool" default="False">
+  Whether the switch is initially active (uncontrolled).
+</ParamField>
+
+<ParamField path="disabled" type="Var[bool] | bool" default="False">
+  Whether the component should ignore user interaction.
+</ParamField>
+
+<ParamField path="read_only" type="Var[bool] | bool" default="False">
+  Whether the user should be unable to activate or deactivate the switch.
+</ParamField>
+
+<ParamField path="required" type="Var[bool] | bool" default="False">
+  Whether the user must activate the switch before submitting a form.
+</ParamField>
+
+<ParamField path="name" type="Var[str] | str">
+  Identifies the field when a form is submitted.
+</ParamField>
+
+<ParamField path="value" type="Var[str] | str" default="on">
+  The value of the switch when it is checked. Used for form submission.
+</ParamField>
+
+<ParamField path="unchecked_value" type="Var[str] | str">
+  The value of the switch when unchecked. Used for form submission when unchecked. Defaults to not submitting any value.
+</ParamField>
+
+<ParamField path="native_button" type="Var[bool] | bool" default="True">
+  Whether the component renders a native button element when replacing via render prop.
+</ParamField>
+
+<ParamField path="input_ref" type="Var[str] | str">
+  A ref to access the hidden input element.
+</ParamField>
+
+## Event Handlers
+
+<ParamField path="on_checked_change" type="EventType[()] | EventType[bool]">
+  Event handler called when the switch is activated or deactivated.
+</ParamField>
+
+<ParamField path="on_click" type="EventType[()] | EventType[PointerEventInfo]">
+  Fired when the switch is clicked.
+</ParamField>
+
+<ParamField path="on_focus" type="EventType[()]">
+  Fired when the switch receives focus.
+</ParamField>
+
+<ParamField path="on_blur" type="EventType[()]">
+  Fired when the switch loses focus.
+</ParamField>
+
+## Subcomponents
+
+### switch.root
+
+Represents the switch itself. Renders a span element and a hidden input.
+
+```python
+switch.root(
+    switch.thumb(),
+    checked=State.value,
+    on_checked_change=State.set_value,
+    **props
+) -> SwitchRoot
+```
+
+### switch.thumb
+
+The movable part of the switch that indicates on/off state.
+
+```python
+switch.thumb(**props) -> SwitchThumb
+```
+
+## Class Names Reference
+
+```python
+switch.class_names.ROOT   # Switch root classes
+switch.class_names.THUMB  # Thumb classes
+```
+
+### ROOT Class
+
+```python
+"relative flex h-5 w-8 rounded-full bg-secondary-4 p-0.5 transition-colors duration-200 ease-out before:absolute before:rounded-full before:outline-offset-2 before:outline-primary-8 focus-visible:before:inset-0 data-[checked]:bg-primary-9 disabled:opacity-50 disabled:cursor-not-allowed cursor-default"
+```
+
+### THUMB Class
+
+```python
+"aspect-square h-full rounded-full bg-white transition-transform duration-200 ease-out data-[checked]:translate-x-3 shadow-small"
+```
+
+## Styling
+
+Custom styling can be applied via class_name or style props:
+
+```python
+switch(
+    checked=State.value,
+    class_name="custom-switch"
+)
+```
+
+## Method Signatures
+
+### HighLevelSwitch.create
+
+```python
+@classmethod
+def create(
+    cls,
+    *children,
+    checked: Var[bool] | bool | None = None,
+    default_checked: Var[bool] | bool | None = None,
+    disabled: Var[bool] | bool | None = None,
+    read_only: Var[bool] | bool | None = None,
+    required: Var[bool] | bool | None = None,
+    name: Var[str] | str | None = None,
+    value: Var[str] | str | None = None,
+    unchecked_value: Var[str] | str | None = None,
+    on_checked_change: EventType[()] | EventType[bool] | None = None,
+    **props
+) -> HighLevelSwitch
+```
+
+### SwitchRoot.create
+
+```python
+@classmethod
+def create(
+    cls,
+    *children,
+    checked: Var[bool] | bool | None = None,
+    default_checked: Var[bool] | bool | None = None,
+    disabled: Var[bool] | bool | None = None,
+    name: Var[str] | str | None = None,
+    value: Var[str] | str | None = None,
+    on_checked_change: EventType[()] | EventType[bool] | None = None,
+    **props
+) -> SwitchRoot
+```
+
+### SwitchThumb.create
+
+```python
+@classmethod
+def create(
+    cls,
+    *children,
+    **props
+) -> SwitchThumb
+```
+
+## Return Types
+
+- `HighLevelSwitch` - Complete switch with root and thumb
+- `SwitchRoot` - Root switch element
+- `SwitchThumb` - Movable thumb element

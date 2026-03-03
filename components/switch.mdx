@@ -1,0 +1,183 @@
+---
+title: Switch
+description: Toggle switch component for on/off states with smooth animations
+---
+
+The Switch component provides an accessible toggle switch with a sliding thumb animation.
+
+## Basic Usage
+
+```python
+import reflex_ui as ui
+
+ui.switch()
+```
+
+## Controlled State
+
+```python
+class State(rx.State):
+    enabled: bool = False
+
+ui.switch(
+    checked=State.enabled,
+    on_checked_change=State.set_enabled
+)
+```
+
+## Event Handlers
+
+```python
+ui.switch(
+    on_checked_change=lambda value: rx.toast.success(f"Toggled: {value}")
+)
+```
+
+## Props Reference
+
+<ParamField path="checked" type="bool | Var[bool]">
+  Current toggle state (controlled)
+</ParamField>
+
+<ParamField path="default_checked" type="bool" default="False">
+  Initial toggle state (uncontrolled)
+</ParamField>
+
+<ParamField path="on_checked_change" type="EventHandler[bool]">
+  Event fired when switch is toggled
+</ParamField>
+
+<ParamField path="disabled" type="bool" default="False">
+  Disables switch interaction
+</ParamField>
+
+<ParamField path="required" type="bool" default="False">
+  Makes switch required for form submission
+</ParamField>
+
+<ParamField path="read_only" type="bool" default="False">
+  Prevents changing the switch state
+</ParamField>
+
+<ParamField path="name" type="str">
+  Form field name for submission
+</ParamField>
+
+<ParamField path="value" type="str" default="on">
+  Value submitted when switch is checked
+</ParamField>
+
+<ParamField path="unchecked_value" type="str">
+  Value submitted when switch is unchecked
+</ParamField>
+
+<ParamField path="class_name" type="str">
+  Additional CSS classes for styling
+</ParamField>
+
+## With Label
+
+```python
+rx.el.label(
+    ui.switch(checked=State.notifications),
+    "Enable notifications",
+    class_name="flex items-center gap-2"
+)
+```
+
+## Form Integration
+
+```python
+rx.form(
+    ui.switch(
+        name="enabled",
+        value="yes",
+        default_checked=True
+    ),
+    on_submit=handle_submit
+)
+```
+
+## Real Example
+
+From demo at `demo/demo.py:44`:
+
+```python
+ui.switch(
+    on_checked_change=lambda value: rx.toast.success(f"Value: {value}")
+)
+```
+
+## Compositional API
+
+For custom layouts:
+
+```python
+ui.switch.root(
+    ui.switch.thumb(),
+    checked=State.enabled,
+    on_checked_change=State.set_enabled
+)
+```
+
+## Switch Components
+
+### switch.root
+
+The main switch container with background.
+
+```python
+ui.switch.root(
+    ui.switch.thumb(),
+    checked=True
+)
+```
+
+### switch.thumb
+
+The sliding thumb element.
+
+```python
+ui.switch.thumb()  # Auto-included in high-level API
+```
+
+## Styling Classes
+
+Access predefined styles via `ui.switch.class_names`:
+
+- `ROOT`: Switch track/background styles with checked states
+- `THUMB`: Sliding thumb styles with transform animations
+
+## Visual States
+
+The switch automatically handles:
+
+- **Unchecked**: Gray background, thumb on left
+- **Checked**: Primary color background, thumb slides right
+- **Disabled**: Reduced opacity, cursor not-allowed
+- **Focus**: Outline visible for keyboard navigation
+
+## Animation
+
+Smooth transitions powered by CSS:
+
+- 200ms ease-out for background color changes
+- 200ms ease-out for thumb translation
+- Shadow effects for depth
+
+## Accessibility
+
+- Keyboard accessible (Space/Enter to toggle)
+- Proper ARIA attributes
+- Focus indicators
+- Screen reader support
+
+## Implementation Details
+
+From source code at `reflex_ui/components/base/switch.py:94`:
+
+- Built on Base UI Switch primitives
+- High-level wrapper auto-creates root with thumb
+- Uses data attributes for styling states
+- Renders hidden checkbox input for form submission
+- Thumb translates 3 units (0.75rem) when checked

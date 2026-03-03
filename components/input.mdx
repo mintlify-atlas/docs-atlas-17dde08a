@@ -1,0 +1,193 @@
+---
+title: Input
+description: Text input component with icons, clear button, and validation support
+---
+
+The Input component provides a styled text input field with optional icons, automatic clear button, and form integration.
+
+## Basic Usage
+
+```python
+import reflex_ui as ui
+
+ui.input(
+    placeholder="Enter your name",
+    name="username"
+)
+```
+
+## Sizes
+
+Inputs support 5 different sizes:
+
+```python
+ui.input(placeholder="Extra Small", size="xs")
+ui.input(placeholder="Small", size="sm")
+ui.input(placeholder="Medium", size="md")  # Default
+ui.input(placeholder="Large", size="lg")
+ui.input(placeholder="Extra Large", size="xl")
+```
+
+<ParamField path="size" type="Literal['xs', 'sm', 'md', 'lg', 'xl']" default="md">
+  The size of the input field
+</ParamField>
+
+## With Icon
+
+Add a leading icon to the input:
+
+```python
+ui.input(
+    icon="SearchIcon",
+    placeholder="Search...",
+    name="search"
+)
+```
+
+<ParamField path="icon" type="str">
+  Icon name from the HugeIcon library to display at the start of the input
+</ParamField>
+
+## Clear Button
+
+By default, a clear button appears when the input has content:
+
+```python
+ui.input(
+    placeholder="Type something",
+    show_clear_button=True  # Default
+)
+
+# Disable clear button
+ui.input(
+    placeholder="No clear button",
+    show_clear_button=False
+)
+```
+
+<ParamField path="show_clear_button" type="bool" default="True">
+  Shows a button to clear the input value
+</ParamField>
+
+<ParamField path="clear_events" type="list[EventHandler]" default="[]">
+  Additional events to fire when the clear button is clicked
+</ParamField>
+
+## Form Integration
+
+```python
+ui.input(
+    name="email",
+    type="email",
+    placeholder="Email address",
+    required=True,
+    value=State.email,
+    on_change=State.set_email
+)
+```
+
+## Value Control
+
+```python
+class FormState(rx.State):
+    username: str = ""
+
+ui.input(
+    value=FormState.username,
+    on_change=FormState.set_username,
+    placeholder="Username"
+)
+```
+
+## Props Reference
+
+<ParamField path="placeholder" type="str">
+  Placeholder text when input is empty
+</ParamField>
+
+<ParamField path="type" type="str" default="text">
+  HTML input type (text, email, password, number, etc.)
+</ParamField>
+
+<ParamField path="value" type="str | Var[str]">
+  Controlled value of the input
+</ParamField>
+
+<ParamField path="default_value" type="str">
+  Initial uncontrolled value
+</ParamField>
+
+<ParamField path="on_change" type="EventHandler">
+  Event fired when input value changes
+</ParamField>
+
+<ParamField path="on_value_change" type="EventHandler">
+  Alternative change event handler
+</ParamField>
+
+<ParamField path="on_key_down" type="EventHandler">
+  Event fired on key press
+</ParamField>
+
+<ParamField path="on_focus" type="EventHandler">
+  Event fired when input gains focus
+</ParamField>
+
+<ParamField path="on_blur" type="EventHandler">
+  Event fired when input loses focus
+</ParamField>
+
+<ParamField path="disabled" type="bool" default="False">
+  Disables the input
+</ParamField>
+
+<ParamField path="required" type="bool" default="False">
+  Makes the input required for form submission
+</ParamField>
+
+<ParamField path="read_only" type="bool" default="False">
+  Makes the input read-only
+</ParamField>
+
+<ParamField path="name" type="str">
+  Form field name for submission
+</ParamField>
+
+<ParamField path="id" type="str">
+  HTML id attribute (auto-generated if not provided)
+</ParamField>
+
+<ParamField path="class_name" type="str">
+  Additional CSS classes
+</ParamField>
+
+## Auto-Complete Settings
+
+The input automatically disables browser autocomplete features:
+
+- `autoComplete="off"`
+- `autoCapitalize="none"`
+- `autoCorrect="off"`
+- `spellCheck="false"`
+
+Override these via `custom_attrs` if needed.
+
+## Low-Level API
+
+For direct control, use the root component:
+
+```python
+ui.input.root(
+    placeholder="Custom input",
+    class_name="custom-styles"
+)
+```
+
+## Implementation Details
+
+From source code at `reflex_ui/components/base/input.py:67`:
+
+- High-level wrapper creates a div container with icon, input, and clear button
+- Uses focus-within for container styling
+- Clear button opacity controlled by CSS peer selectors
+- Supports all standard HTML input attributes

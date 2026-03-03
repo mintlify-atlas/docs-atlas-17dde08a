@@ -1,0 +1,297 @@
+---
+title: Select
+description: API reference for the Reflex UI Select component
+---
+
+## Import
+
+```python
+from reflex_ui import select
+```
+
+## Description
+
+A custom select dropdown component with searchable items, size variants, and extensive customization options.
+
+## Basic Usage
+
+```python
+# High-level API
+select(
+    items=["Option 1", "Option 2", "Option 3"],
+    placeholder="Select an option",
+    size="md"
+)
+
+# With value binding
+select(
+    items=State.options,
+    value=State.selected,
+    on_value_change=State.set_selected
+)
+```
+
+## High-Level Props
+
+<ParamField path="items" type="Var[list[str]] | list[str]" required>
+  List of items to display in the select dropdown.
+</ParamField>
+
+<ParamField path="placeholder" type="Var[str] | str">
+  Placeholder text to display when no item is selected.
+</ParamField>
+
+<ParamField path="size" type="Literal['xs', 'sm', 'md', 'lg', 'xl'] | Var[...]" default="md">
+  Size of the select component.
+</ParamField>
+
+## Root Props
+
+<ParamField path="name" type="Var[str] | str">
+  Identifies the field when a form is submitted.
+</ParamField>
+
+<ParamField path="value" type="Any | Var[Any]">
+  The controlled value of the select.
+</ParamField>
+
+<ParamField path="default_value" type="Any | Var[Any]">
+  The uncontrolled value when initially rendered.
+</ParamField>
+
+<ParamField path="disabled" type="Var[bool] | bool" default="False">
+  Whether the component should ignore user interaction.
+</ParamField>
+
+<ParamField path="read_only" type="Var[bool] | bool" default="False">
+  Whether the user should be unable to choose a different option.
+</ParamField>
+
+<ParamField path="required" type="Var[bool] | bool" default="False">
+  Whether the user must choose a value before submitting a form.
+</ParamField>
+
+<ParamField path="multiple" type="Var[bool] | bool" default="False">
+  Whether multiple items can be selected.
+</ParamField>
+
+<ParamField path="modal" type="Var[bool] | bool" default="True">
+  Whether the select enters a modal state when open, locking scroll and disabling outside interactions.
+</ParamField>
+
+<ParamField path="open" type="Var[bool] | bool">
+  Whether the select popup is currently open (controlled).
+</ParamField>
+
+<ParamField path="default_open" type="Var[bool] | bool">
+  Whether the select popup is initially open (uncontrolled).
+</ParamField>
+
+## Event Handlers
+
+<ParamField path="on_value_change" type="EventType[()] | EventType[str]">
+  Callback fired when the value changes.
+</ParamField>
+
+<ParamField path="on_open_change" type="EventType[()] | EventType[bool]">
+  Event handler called when the select popup is opened or closed.
+</ParamField>
+
+<ParamField path="on_open_change_complete" type="EventType[()] | EventType[bool]">
+  Event handler called after animations complete when popup is opened or closed.
+</ParamField>
+
+## Positioner Props
+
+<ParamField path="side" type="Literal['bottom', 'inline-end', 'inline-start', 'left', 'right', 'top'] | Var[...]" default="bottom">
+  Which side of the anchor element to align the popup against.
+</ParamField>
+
+<ParamField path="align" type="Literal['start', 'center', 'end'] | Var[...]" default="center">
+  How to align the popup relative to the specified side.
+</ParamField>
+
+<ParamField path="side_offset" type="Var[int] | int" default="4">
+  Distance between the anchor and the popup in pixels.
+</ParamField>
+
+<ParamField path="align_offset" type="Var[int] | int" default="0">
+  Additional offset along the alignment axis in pixels.
+</ParamField>
+
+<ParamField path="align_item_with_trigger" type="Var[bool] | bool" default="False">
+  Whether the positioner overlaps the trigger so selected item aligns with trigger value text.
+</ParamField>
+
+<ParamField path="collision_padding" type="Var[int | list[int]] | int | list[int]" default="5">
+  Additional space to maintain from the edge of the collision boundary.
+</ParamField>
+
+<ParamField path="sticky" type="Var[bool] | bool" default="False">
+  Whether to maintain the popup in viewport after anchor is scrolled out of view.
+</ParamField>
+
+## Size Variants
+
+- `xs` - Extra small
+- `sm` - Small
+- `md` - Medium (default)
+- `lg` - Large
+- `xl` - Extra large
+
+## Subcomponents
+
+### select.root
+
+Groups all parts of the select.
+
+```python
+select.root(
+    select.trigger(...),
+    select.portal(...),
+    **props
+) -> SelectRoot
+```
+
+### select.trigger
+
+A button that opens the select menu.
+
+```python
+select.trigger(render_=button(...), **props) -> SelectTrigger
+```
+
+### select.value
+
+Text label of the currently selected item.
+
+```python
+select.value(placeholder="Choose", **props) -> SelectValue
+```
+
+### select.icon
+
+Icon that indicates the trigger opens a menu.
+
+```python
+select.icon(arrow_icon, **props) -> SelectIcon
+```
+
+### select.portal
+
+Moves the popup to a different part of the DOM.
+
+```python
+select.portal(
+    select.positioner(...),
+    container="body",
+    **props
+) -> SelectPortal
+```
+
+### select.positioner
+
+Positions the select menu popup.
+
+```python
+select.positioner(
+    select.popup(...),
+    side="bottom",
+    side_offset=4,
+    **props
+) -> SelectPositioner
+```
+
+### select.popup
+
+A container for the select items.
+
+```python
+select.popup(*children, **props) -> SelectPopup
+```
+
+### select.item
+
+An individual option in the select menu.
+
+```python
+select.item(
+    select.item_text("Option"),
+    select.item_indicator(icon),
+    value="option",
+    **props
+) -> SelectItem
+```
+
+### select.item_text
+
+Text label of the select item.
+
+```python
+select.item_text("Label", **props) -> SelectItemText
+```
+
+### select.item_indicator
+
+Indicates whether the select item is selected.
+
+```python
+select.item_indicator(check_icon, **props) -> SelectItemIndicator
+```
+
+### select.group
+
+Groups related select items with a label.
+
+```python
+select.group(
+    select.group_label("Group"),
+    *items,
+    **props
+) -> SelectGroup
+```
+
+### select.separator
+
+A separator element.
+
+```python
+select.separator(**props) -> SelectSeparator
+```
+
+## Class Names Reference
+
+```python
+select.class_names.TRIGGER          # Trigger button classes
+select.class_names.VALUE            # Value text classes
+select.class_names.ICON             # Icon classes
+select.class_names.POPUP            # Popup container classes
+select.class_names.ITEM             # Item classes
+select.class_names.ITEM_INDICATOR   # Item indicator classes
+select.class_names.ITEM_TEXT        # Item text classes
+select.class_names.GROUP            # Group container classes
+select.class_names.GROUP_LABEL      # Group label classes
+select.class_names.SEPARATOR        # Separator classes
+```
+
+## Method Signature
+
+```python
+@classmethod
+def create(
+    cls,
+    *children,
+    items: Var[list[str]] | list[str] | None = None,
+    placeholder: Var[str] | str | None = None,
+    size: Literal["lg", "md", "sm", "xl", "xs"] | Var[...] | None = None,
+    value: Any | Var[Any] | None = None,
+    default_value: Any | Var[Any] | None = None,
+    on_value_change: EventType[()] | EventType[str] | None = None,
+    disabled: Var[bool] | bool | None = None,
+    **props
+) -> HighLevelSelect
+```
+
+## Return Type
+
+`HighLevelSelect` - Returns a complete select component with trigger, popup, and items.

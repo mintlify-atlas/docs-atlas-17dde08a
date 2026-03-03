@@ -1,0 +1,92 @@
+---
+title: Blocks Overview
+description: Pre-built complex components for common use cases
+---
+
+Blocks are pre-built, production-ready components that combine multiple UI elements and functionality to solve common application needs. Unlike basic components, blocks provide complete, ready-to-use features that you can drop into your application.
+
+## What are Blocks?
+
+Blocks are higher-level components that:
+
+- Combine multiple UI components into cohesive features
+- Include built-in state management and validation
+- Provide production-ready styling and UX
+- Handle complex integrations with third-party services
+
+## Available Block Categories
+
+### Forms
+
+Ready-to-use form components with validation, error handling, and submission logic:
+
+- **Demo Form**: Enterprise sales demo request form with email validation
+- **Intro Form**: User onboarding form for free trial signups
+
+[View form blocks →](/blocks/forms)
+
+### Integrations
+
+Pre-configured integrations with popular third-party services:
+
+- **Cal.com**: Calendar booking and scheduling
+- **Lemcal**: Meeting scheduler with dialog UI
+- **Plain**: Customer support chat widget
+
+[View integration blocks →](/blocks/integrations)
+
+### Telemetry
+
+Analytics and tracking integrations for monitoring user behavior:
+
+- **Google Analytics**: Web analytics tracking
+- **PostHog**: Product analytics and feature flags
+- **Koala**: B2B visitor identification
+- **Clearbit**: Company data enrichment
+- **RB2B**: Website visitor tracking
+- **Unify**: Intent data tracking
+- **Common Room**: Community engagement tracking
+
+[View telemetry blocks →](/blocks/telemetry)
+
+## Quick Example
+
+```python
+import reflex as rx
+import reflex_ui as ui
+from reflex_ui.blocks import demo_form_dialog
+
+def index():
+    return rx.container(
+        # Add a complete demo form dialog
+        demo_form_dialog(
+            trigger=ui.button("Book a Demo"),
+        ),
+    )
+```
+
+## Benefits of Using Blocks
+
+1. **Save Development Time**: Don't rebuild common features from scratch
+2. **Production Quality**: Battle-tested components with proper error handling
+3. **Consistent UX**: Professional designs that follow best practices
+4. **Easy Customization**: Extend and customize blocks to match your needs
+5. **Maintained**: Blocks are updated as dependencies and best practices evolve
+
+## Customization
+
+All blocks accept standard Reflex props and can be customized:
+
+```python
+# Add custom styling
+demo_form_dialog(
+    trigger=ui.button("Get Started"),
+    class_name="custom-dialog",
+)
+
+# Handle custom events
+intro_form(
+    on_submit=MyState.handle_form_submit,
+    id_prefix="signup",
+)
+```

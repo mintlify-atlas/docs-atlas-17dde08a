@@ -1,0 +1,226 @@
+---
+title: Dialog
+description: API reference for the Dialog component
+---
+
+## Import
+
+```python
+from reflex_ui import dialog
+```
+
+## Description
+
+A modal dialog component that displays content in an overlay. The dialog component supports both a high-level API for simple use cases and a compositional API for advanced customization.
+
+## High-Level API
+
+```python
+dialog(
+    trigger=button("Open Dialog"),
+    title="Dialog Title",
+    description="Dialog description text",
+    content="Dialog content goes here"
+)
+```
+
+### Props
+
+<ParamField path="trigger" type="Component | None">
+  Component that triggers the dialog when clicked
+</ParamField>
+
+<ParamField path="title" type="str | Component | None">
+  The dialog title displayed in the header
+</ParamField>
+
+<ParamField path="description" type="str | Component | None">
+  Additional descriptive text shown below the title
+</ParamField>
+
+<ParamField path="content" type="str | Component | None">
+  Main content area of the dialog
+</ParamField>
+
+<ParamField path="default_open" type="bool" default="False">
+  Whether the dialog is initially open. Use when uncontrolled
+</ParamField>
+
+<ParamField path="open" type="Var[bool] | bool">
+  Whether the dialog is currently open. Use for controlled state
+</ParamField>
+
+<ParamField path="disable_pointer_dismissal" type="bool" default="False">
+  When true, clicking outside the dialog won't close it
+</ParamField>
+
+<ParamField path="modal" type="bool | Literal['trap-focus']">
+  Controls modal behavior:
+  - `True`: Focus trapped, scroll locked, pointer interactions disabled outside
+  - `False`: User can interact with rest of document
+  - `'trap-focus'`: Focus trapped but scroll and pointer interactions enabled
+</ParamField>
+
+### Event Handlers
+
+<ParamField path="on_open_change" type="EventHandler[bool]">
+  Called when dialog opens or closes. Receives the new open state
+</ParamField>
+
+<ParamField path="on_open_change_complete" type="EventHandler[bool]">
+  Called after animations complete when dialog opens or closes
+</ParamField>
+
+## Compositional API
+
+For advanced use cases, use individual subcomponents:
+
+### dialog.root()
+
+Root container component that doesn't render its own HTML element.
+
+<ParamField path="default_open" type="bool">
+  Initial open state for uncontrolled usage
+</ParamField>
+
+<ParamField path="open" type="Var[bool] | bool">
+  Current open state for controlled usage
+</ParamField>
+
+<ParamField path="disable_pointer_dismissal" type="bool">
+  Disable closing on outside click
+</ParamField>
+
+<ParamField path="modal" type="bool | Literal['trap-focus']">
+  Modal state behavior
+</ParamField>
+
+<ParamField path="on_open_change" type="EventHandler[bool]">
+  Open state change handler
+</ParamField>
+
+<ParamField path="on_open_change_complete" type="EventHandler[bool]">
+  Handler called after animations complete
+</ParamField>
+
+### dialog.trigger()
+
+Button that opens the dialog. Renders a `<button>` element.
+
+<ParamField path="native_button" type="bool" default="True">
+  Whether to render a native button element when using render prop
+</ParamField>
+
+<ParamField path="render_" type="Component">
+  Custom component to render as the trigger
+</ParamField>
+
+### dialog.portal()
+
+Portals the dialog to a different part of the DOM.
+
+<ParamField path="container" type="str">
+  Parent element selector to render portal into
+</ParamField>
+
+<ParamField path="keep_mounted" type="bool" default="False">
+  Keep portal mounted in DOM while hidden
+</ParamField>
+
+### dialog.backdrop()
+
+Overlay displayed beneath the popup. Renders a `<div>` element.
+
+<ParamField path="force_render" type="bool" default="False">
+  Force render even when nested
+</ParamField>
+
+<ParamField path="render_" type="Component">
+  Custom component to render as backdrop
+</ParamField>
+
+### dialog.popup()
+
+Container for dialog contents. Renders a `<div>` element.
+
+<ParamField path="initial_focus" type="str">
+  Element selector to focus when dialog opens
+</ParamField>
+
+<ParamField path="final_focus" type="str">
+  Element selector to focus when dialog closes
+</ParamField>
+
+<ParamField path="render_" type="Component">
+  Custom component to render as popup
+</ParamField>
+
+### dialog.title()
+
+Heading that labels the dialog. Renders an `<h2>` element.
+
+<ParamField path="render_" type="Component">
+  Custom component to render as title
+</ParamField>
+
+### dialog.description()
+
+Paragraph with additional information. Renders a `<p>` element.
+
+<ParamField path="render_" type="Component">
+  Custom component to render as description
+</ParamField>
+
+### dialog.close()
+
+Button that closes the dialog. Renders a `<button>` element.
+
+<ParamField path="native_button" type="bool" default="True">
+  Whether to render a native button element when using render prop
+</ParamField>
+
+<ParamField path="render_" type="Component">
+  Custom component to render as close button
+</ParamField>
+
+## Class Names
+
+Access default class names via `dialog.class_names`:
+
+- `BACKDROP`: Overlay background styling
+- `POPUP`: Dialog container styling
+- `TITLE`: Title text styling
+- `DESCRIPTION`: Description text styling
+- `HEADER`: Header container styling
+- `CONTENT`: Content container styling
+- `TRIGGER`: Trigger button styling
+- `CLOSE`: Close button styling
+
+## Example
+
+```python
+import reflex as rx
+from reflex_ui import dialog, button
+
+def my_component():
+    return dialog.root(
+        dialog.trigger(
+            render_=button("Open", variant="solid")
+        ),
+        dialog.portal(
+            dialog.backdrop(),
+            dialog.popup(
+                dialog.title("Confirm Action"),
+                dialog.description(
+                    "Are you sure you want to proceed?"
+                ),
+                rx.box(
+                    button("Cancel", variant="outline"),
+                    button("Confirm", variant="solid"),
+                    display="flex",
+                    gap="2"
+                )
+            )
+        )
+    )
+```

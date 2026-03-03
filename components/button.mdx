@@ -1,0 +1,110 @@
+---
+title: Button
+description: Interactive button component with multiple variants and loading states
+---
+
+The Button component provides a flexible, accessible button with support for different visual variants, sizes, icons, and loading states.
+
+## Basic Usage
+
+```python
+import reflex_ui as ui
+
+ui.button("Click me")
+```
+
+## Variants
+
+Buttons come in 7 different visual styles:
+
+```python
+ui.button("Primary", variant="primary")  # Default
+ui.button("Destructive", variant="destructive")
+ui.button("Outline", variant="outline")
+ui.button("Secondary", variant="secondary")
+ui.button("Ghost", variant="ghost")
+ui.button("Link", variant="link")
+ui.button("Dark", variant="dark")
+```
+
+<ParamField path="variant" type="Literal['primary', 'destructive', 'outline', 'secondary', 'ghost', 'link', 'dark']" default="primary">
+  The visual style variant of the button
+</ParamField>
+
+## Sizes
+
+Buttons support 5 standard sizes and 5 icon-only sizes:
+
+```python
+ui.button("Extra Small", size="xs")
+ui.button("Small", size="sm")
+ui.button("Medium", size="md")  # Default
+ui.button("Large", size="lg")
+ui.button("Extra Large", size="xl")
+
+# Icon-only sizes
+ui.button(ui.icon("SmileIcon"), size="icon-xs")
+ui.button(ui.icon("SmileIcon"), size="icon-sm")
+ui.button(ui.icon("SmileIcon"), size="icon-md")
+ui.button(ui.icon("SmileIcon"), size="icon-lg")
+ui.button(ui.icon("SmileIcon"), size="icon-xl")
+```
+
+<ParamField path="size" type="Literal['xs', 'sm', 'md', 'lg', 'xl', 'icon-xs', 'icon-sm', 'icon-md', 'icon-lg', 'icon-xl']" default="md">
+  The size of the button. Icon sizes remove padding for icon-only buttons.
+</ParamField>
+
+## Loading State
+
+Buttons can display a loading spinner:
+
+```python
+ui.button("Loading...", loading=True)
+ui.button("Submit", loading=State.is_submitting)
+```
+
+<ParamField path="loading" type="bool | Var[bool]" default="False">
+  Shows a spinner and disables the button when True
+</ParamField>
+
+## With Icons
+
+```python
+ui.button(
+    ui.icon("SmileIcon"),
+    "Click me",
+    variant="primary"
+)
+```
+
+## Event Handlers
+
+```python
+ui.button(
+    "Click me",
+    on_click=rx.toast.success("Clicked!", position="top-center")
+)
+```
+
+## Props Reference
+
+<ParamField path="disabled" type="bool" default="False">
+  Disables button interaction
+</ParamField>
+
+<ParamField path="class_name" type="str">
+  Additional CSS classes for styling
+</ParamField>
+
+<ParamField path="type" type="Literal['button', 'submit', 'reset']" default="button">
+  HTML button type attribute
+</ParamField>
+
+## Implementation Details
+
+From source code at `reflex_ui/components/base/button.py:46`:
+
+- Extends Reflex's base `Button` element
+- Automatically inserts spinner icon when loading
+- Validates variant and size at creation time
+- Supports all standard HTML button attributes

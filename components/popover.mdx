@@ -1,0 +1,341 @@
+---
+title: Popover
+description: Floating content container that appears relative to a trigger element
+---
+
+The Popover component displays floating content positioned relative to a trigger element, useful for additional options, forms, or information.
+
+## Basic Usage
+
+```python
+import reflex_ui as ui
+
+ui.popover(
+    trigger=ui.button("Open Popover"),
+    content="Popover content here"
+)
+```
+
+## Props Reference
+
+<ParamField path="trigger" type="Component">
+  Component that opens the popover
+</ParamField>
+
+<ParamField path="content" type="str | Component">
+  Main popover content
+</ParamField>
+
+<ParamField path="title" type="str | Component">
+  Optional heading
+</ParamField>
+
+<ParamField path="description" type="str | Component">
+  Optional descriptive text
+</ParamField>
+
+## With Title and Description
+
+```python
+ui.popover(
+    trigger=ui.button("Help"),
+    title="Need Help?",
+    description="Here's some guidance",
+    content=rx.text("Detailed help content")
+)
+```
+
+## Controlled State
+
+```python
+class State(rx.State):
+    popover_open: bool = False
+
+ui.popover(
+    trigger=ui.button("Toggle"),
+    content="Controlled popover",
+    open=State.popover_open,
+    on_open_change=State.set_popover_open
+)
+```
+
+<ParamField path="open" type="bool | Var[bool]">
+  Whether popover is open (controlled)
+</ParamField>
+
+<ParamField path="default_open" type="bool" default="False">
+  Initial open state (uncontrolled)
+</ParamField>
+
+<ParamField path="on_open_change" type="EventHandler[bool]">
+  Event fired when popover opens or closes
+</ParamField>
+
+<ParamField path="on_open_change_complete" type="EventHandler[bool]">
+  Event fired after animation completes
+</ParamField>
+
+## Positioning
+
+<ParamField path="side" type="Literal['top', 'right', 'bottom', 'left', 'inline-start', 'inline-end']" default="bottom">
+  Which side of trigger to position popover
+</ParamField>
+
+<ParamField path="align" type="Literal['start', 'center', 'end']" default="center">
+  How to align popover relative to trigger
+</ParamField>
+
+<ParamField path="side_offset" type="int" default="4">
+  Distance between trigger and popover in pixels
+</ParamField>
+
+<ParamField path="align_offset" type="int" default="0">
+  Offset along the alignment axis
+</ParamField>
+
+```python
+ui.popover(
+    trigger=ui.button("Above"),
+    content="Appears above button",
+    side="top",
+    align="start",
+    side_offset=8
+)
+```
+
+## Hover Behavior
+
+<ParamField path="open_on_hover" type="bool" default="False">
+  Opens popover when hovering over trigger
+</ParamField>
+
+<ParamField path="delay" type="int" default="300">
+  Delay before opening on hover (milliseconds)
+</ParamField>
+
+<ParamField path="close_delay" type="int" default="0">
+  Delay before closing when hover ends (milliseconds)
+</ParamField>
+
+```python
+ui.popover(
+    trigger=ui.button("Hover Me"),
+    content="Opens on hover",
+    open_on_hover=True,
+    delay=200
+)
+```
+
+## Modal Behavior
+
+<ParamField path="modal" type="bool | Literal['trap-focus']" default="False">
+  - `True`: Traps focus, locks scroll, blocks outside clicks
+  - `False`: Allows page interaction (default for popover)
+  - `'trap-focus'`: Only traps focus
+</ParamField>
+
+## Collision Handling
+
+<ParamField path="collision_padding" type="int | list[int]" default="5">
+  Minimum distance from viewport edges
+</ParamField>
+
+<ParamField path="sticky" type="bool" default="False">
+  Keep popover visible after anchor scrolls out of view
+</ParamField>
+
+<ParamField path="position_method" type="Literal['absolute', 'fixed']" default="absolute">
+  CSS positioning strategy
+</ParamField>
+
+## Compositional API
+
+```python
+ui.popover.root(
+    ui.popover.trigger(
+        render_=ui.button("Options")
+    ),
+    ui.popover.portal(
+        ui.popover.positioner(
+            ui.popover.popup(
+                ui.popover.title("Options"),
+                ui.popover.description("Choose an option"),
+                rx.el.div(
+                    ui.button("Option 1", variant="ghost"),
+                    ui.button("Option 2", variant="ghost"),
+                    class_name="flex flex-col gap-1"
+                ),
+                ui.popover.close(
+                    render_=ui.button("Close", variant="outline")
+                )
+            ),
+            side="right"
+        )
+    ),
+    on_open_change=handle_change
+)
+```
+
+## Popover Components
+
+### popover.root
+
+Container for all popover parts.
+
+```python
+ui.popover.root(
+    # child components
+    modal=False
+)
+```
+
+### popover.trigger
+
+Element that opens the popover.
+
+```python
+ui.popover.trigger(
+    render_=ui.button("Click Me"),
+    open_on_hover=True
+)
+```
+
+### popover.portal
+
+Portals popover to document body.
+
+```python
+ui.popover.portal(
+    ui.popover.positioner(...),
+    container="#app-root"
+)
+```
+
+### popover.positioner
+
+Positions the popover relative to trigger.
+
+```python
+ui.popover.positioner(
+    ui.popover.popup(...),
+    side="top",
+    align="end"
+)
+```
+
+### popover.popup
+
+Main content container.
+
+```python
+ui.popover.popup(
+    "Content here",
+    initial_focus="#first-input"
+)
+```
+
+<ParamField path="initial_focus" type="str">
+  CSS selector of element to focus when opened
+</ParamField>
+
+<ParamField path="final_focus" type="str">
+  CSS selector of element to focus when closed
+</ParamField>
+
+### popover.title
+
+Heading (h2 element).
+
+```python
+ui.popover.title("Popover Title")
+```
+
+### popover.description
+
+Description text (p element).
+
+```python
+ui.popover.description("Additional context")
+```
+
+### popover.close
+
+Button to close popover.
+
+```python
+ui.popover.close(
+    render_=ui.button("Done")
+)
+```
+
+### popover.arrow
+
+Arrow pointing to trigger.
+
+```python
+ui.popover.arrow()  # Auto-positioned
+```
+
+### popover.backdrop
+
+Optional backdrop overlay.
+
+```python
+ui.popover.backdrop()  # Only visible when modal=True
+```
+
+## Styling Classes
+
+Access predefined styles via `ui.popover.class_names`:
+
+- `ROOT`: Root element (empty)
+- `TRIGGER`: Trigger element (empty)
+- `BACKDROP`: Backdrop overlay (empty)
+- `PORTAL`: Portal element (empty)
+- `POSITIONER`: Positioner wrapper (empty)
+- `POPUP`: Popover container with border and shadow
+- `ARROW`: Arrow pointer
+- `TITLE`: Large semibold heading
+- `DESCRIPTION`: Secondary text
+- `CLOSE`: Close button (empty)
+
+## Animation
+
+Smooth scale and opacity transitions:
+
+- Scales from 95% to 100%
+- Fades from 0 to 1 opacity
+- 150ms transition duration
+
+## Custom Anchor
+
+<ParamField path="anchor" type="str">
+  CSS selector for custom anchor element (instead of trigger)
+</ParamField>
+
+```python
+ui.popover(
+    trigger=ui.button("Trigger"),
+    content="Positioned relative to #custom",
+    anchor="#custom-element"
+)
+```
+
+## Accessibility
+
+- Keyboard accessible (Escape to close)
+- Focus management
+- ARIA attributes
+- Screen reader support
+- Proper role semantics
+
+## Implementation Details
+
+From source code at `reflex_ui/components/base/popover.py:269`:
+
+- Built on Base UI Popover primitives
+- High-level wrapper creates complete structure
+- Default side_offset of 4px
+- Minimum width of 9rem (144px)
+- Rounded corners and shadow styling
+- Flexible content with gap spacing

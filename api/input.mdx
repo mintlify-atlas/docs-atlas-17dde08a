@@ -1,0 +1,200 @@
+---
+title: Input
+description: API reference for the Reflex UI Input component
+---
+
+## Import
+
+```python
+from reflex_ui import input
+```
+
+## Description
+
+A custom input component with icon support, clear button, and size variants.
+
+## Basic Usage
+
+```python
+input(placeholder="Enter text")
+input(icon="SearchIcon", size="md")
+input(value=State.value, on_change=State.set_value)
+```
+
+## High-Level Props
+
+<ParamField path="size" type="Literal['xs', 'sm', 'md', 'lg', 'xl'] | Var[...]" default="md">
+  Size of the input component.
+</ParamField>
+
+<ParamField path="icon" type="Var[str] | str">
+  Icon name to display at the start of the input (from HugeIcon set).
+</ParamField>
+
+<ParamField path="show_clear_button" type="Var[bool] | bool" default="True">
+  Whether to show the clear button when input has value.
+</ParamField>
+
+<ParamField path="clear_events" type="Var[list[EventHandler]] | list[EventHandler]">
+  Additional event handlers to fire when clear button is clicked.
+</ParamField>
+
+## Input Props
+
+<ParamField path="value" type="Var[float | int | str] | float | int | str">
+  The controlled value of the input.
+</ParamField>
+
+<ParamField path="default_value" type="Var[float | int | str] | float | int | str">
+  The default uncontrolled value.
+</ParamField>
+
+<ParamField path="placeholder" type="Var[str] | str">
+  Placeholder text to display when empty.
+</ParamField>
+
+<ParamField path="type" type="Literal['button', 'checkbox', 'color', 'date', 'datetime-local', 'email', 'file', 'hidden', 'image', 'month', 'number', 'password', 'radio', 'range', 'reset', 'search', 'submit', 'tel', 'text', 'time', 'url', 'week'] | Var[...]" default="text">
+  The type attribute of the input element.
+</ParamField>
+
+<ParamField path="disabled" type="Var[bool] | bool" default="False">
+  Whether the input is disabled.
+</ParamField>
+
+<ParamField path="read_only" type="Var[bool] | bool" default="False">
+  Whether the input is read-only.
+</ParamField>
+
+<ParamField path="required" type="Var[bool] | bool" default="False">
+  Whether the input is required.
+</ParamField>
+
+<ParamField path="auto_focus" type="Var[bool] | bool">
+  Whether the input should automatically receive focus.
+</ParamField>
+
+<ParamField path="max_length" type="Var[float | int] | float | int">
+  Maximum number of characters allowed.
+</ParamField>
+
+<ParamField path="min_length" type="Var[float | int] | float | int">
+  Minimum number of characters required.
+</ParamField>
+
+<ParamField path="pattern" type="Var[str] | str">
+  Regex pattern for validation.
+</ParamField>
+
+<ParamField path="name" type="Var[str] | str">
+  Name of the input for form submission.
+</ParamField>
+
+<ParamField path="auto_complete" type="Var[str] | str">
+  Autocomplete attribute value.
+</ParamField>
+
+## Size Variants
+
+```python
+INPUT_SIZE_VARIANTS = {
+    "xs": "px-1.5 h-7 rounded-ui-xs gap-1.5",
+    "sm": "px-2 h-8 rounded-ui-sm gap-2",
+    "md": "px-2.5 h-9 rounded-ui-md gap-2",
+    "lg": "px-3 h-10 rounded-lg gap-2.5",
+    "xl": "px-3.5 h-12 rounded-ui-xl gap-3",
+}
+```
+
+## Default Attributes
+
+```python
+DEFAULT_INPUT_ATTRS = {
+    "autoComplete": "off",
+    "autoCapitalize": "none",
+    "autoCorrect": "off",
+    "spellCheck": "false",
+}
+```
+
+## Event Handlers
+
+<ParamField path="on_value_change" type="EventType[()] | EventType[str] | EventType[str, dict]">
+  Fired when the input value changes.
+</ParamField>
+
+<ParamField path="on_change" type="EventType[()] | EventType[str]">
+  Standard HTML change event.
+</ParamField>
+
+<ParamField path="on_blur" type="EventType[()] | EventType[str]">
+  Fired when the input loses focus.
+</ParamField>
+
+<ParamField path="on_focus" type="EventType[()] | EventType[str]">
+  Fired when the input receives focus.
+</ParamField>
+
+<ParamField path="on_key_down" type="EventType[()] | EventType[str] | EventType[str, KeyInputInfo]">
+  Fired when a key is pressed down.
+</ParamField>
+
+<ParamField path="on_key_up" type="EventType[()] | EventType[str] | EventType[str, KeyInputInfo]">
+  Fired when a key is released.
+</ParamField>
+
+## Subcomponents
+
+### input.root
+
+The root input element without the wrapper.
+
+```python
+input.root(
+    placeholder="Text",
+    **props
+) -> InputRoot
+```
+
+## Class Names Reference
+
+```python
+input.class_names.INPUT  # Input element classes
+input.class_names.DIV    # Container div classes
+```
+
+### INPUT Class
+
+```python
+"outline-none bg-transparent text-secondary-12 placeholder:text-secondary-9 text-sm leading-normal peer disabled:text-secondary-8 disabled:placeholder:text-secondary-8 w-full data-[disabled]:pointer-events-none font-medium"
+```
+
+### DIV Class
+
+```python
+"flex flex-row items-center focus-within:shadow-[0px_0px_0px_2px_var(--primary-4)] focus-within:border-primary-a6 not-data-[invalid]:focus-within:hover:border-primary-a6 bg-secondary-1 shrink-0 border border-secondary-a4 hover:border-secondary-a6 transition-[color,box-shadow] text-secondary-9 [&_svg]:pointer-events-none has-data-[disabled]:border-secondary-4 has-data-[disabled]:bg-secondary-3 has-data-[disabled]:text-secondary-8 has-data-[disabled]:cursor-not-allowed cursor-text has-data-[invalid]:border-destructive-10 has-data-[invalid]:focus-within:border-destructive-a11 has-data-[invalid]:focus-within:shadow-[0px_0px_0px_2px_var(--destructive-4)] has-data-[invalid]:hover:border-destructive-a11"
+```
+
+## Method Signature
+
+```python
+@classmethod
+def create(
+    cls,
+    *children,
+    size: Literal["lg", "md", "sm", "xl", "xs"] | Var[...] | None = None,
+    icon: Var[str] | str | None = None,
+    show_clear_button: Var[bool] | bool | None = None,
+    clear_events: Var[list[EventHandler]] | list[EventHandler] | None = None,
+    # Standard input props
+    value: Var[float | int | str] | float | int | str | None = None,
+    default_value: Var[float | int | str] | float | int | str | None = None,
+    placeholder: Var[str] | str | None = None,
+    type: Var[str] | str | None = None,
+    disabled: Var[bool] | bool | None = None,
+    **props
+) -> HighLevelInput
+```
+
+## Return Type
+
+`HighLevelInput` - Returns a complete input component with wrapper, icon, and clear button.

@@ -1,0 +1,235 @@
+---
+title: Menu
+description: Dropdown menu with items, checkboxes, radio groups, and submenus
+---
+
+The Menu component displays a popup containing a list of items that users can select from. It supports various item types including regular items, checkboxes, radio groups, and nested submenus.
+
+## Basic Usage
+
+```python
+import reflex_ui as ui
+
+ui.menu(
+    items=["Item 1", "Item 2", "Item 3"],
+    placeholder="Open Menu"
+)
+```
+
+## With Actions
+
+```python
+ui.menu(
+    items=[
+        ("Save", lambda: rx.toast.success("Saved")),
+        ("Delete", lambda: rx.toast.error("Deleted")),
+        ("Cancel", lambda: rx.toast.info("Cancelled")),
+    ],
+    placeholder="Actions"
+)
+```
+
+## Sizes
+
+```python
+ui.menu(items=["Item 1", "Item 2"], size="xs")
+ui.menu(items=["Item 1", "Item 2"], size="sm")
+ui.menu(items=["Item 1", "Item 2"], size="md")  # Default
+ui.menu(items=["Item 1", "Item 2"], size="lg")
+ui.menu(items=["Item 1", "Item 2"], size="xl")
+```
+
+<ParamField path="size" type="Literal['xs', 'sm', 'md', 'lg', 'xl']" default="md">
+  The size of the menu and its trigger button
+</ParamField>
+
+## Custom Trigger
+
+```python
+ui.menu(
+    trigger=ui.button("Custom Trigger", variant="primary"),
+    items=["Item 1", "Item 2", "Item 3"]
+)
+```
+
+<ParamField path="trigger" type="Component">
+  Custom trigger component. If not provided, a default button is used.
+</ParamField>
+
+## Advanced Structure
+
+For complex menus, use the component parts:
+
+```python
+ui.menu.root(
+    ui.menu.trigger(
+        render_=ui.button("Options")
+    ),
+    ui.menu.portal(
+        ui.menu.positioner(
+            ui.menu.popup(
+                ui.menu.item("Edit"),
+                ui.menu.item("Delete"),
+                ui.menu.separator(),
+                ui.menu.item("Share"),
+            )
+        )
+    )
+)
+```
+
+## Menu with Groups
+
+```python
+ui.menu.root(
+    ui.menu.trigger(render_=ui.button("File")),
+    ui.menu.portal(
+        ui.menu.positioner(
+            ui.menu.popup(
+                ui.menu.group(
+                    ui.menu.group_label("File"),
+                    ui.menu.item("New"),
+                    ui.menu.item("Open"),
+                    ui.menu.item("Save"),
+                ),
+                ui.menu.separator(),
+                ui.menu.group(
+                    ui.menu.group_label("Edit"),
+                    ui.menu.item("Cut"),
+                    ui.menu.item("Copy"),
+                    ui.menu.item("Paste"),
+                ),
+            )
+        )
+    )
+)
+```
+
+## Radio Groups
+
+```python
+ui.menu.root(
+    ui.menu.trigger(render_=ui.button("Sort by")),
+    ui.menu.portal(
+        ui.menu.positioner(
+            ui.menu.popup(
+                ui.menu.radio_group(
+                    value="name",
+                    on_value_change=lambda val: rx.toast(f"Sorted by: {val}"),
+                    children=[
+                        ui.menu.radio_item(
+                            "Name",
+                            ui.menu.radio_item_indicator("✓"),
+                            value="name"
+                        ),
+                        ui.menu.radio_item(
+                            "Date",
+                            ui.menu.radio_item_indicator("✓"),
+                            value="date"
+                        ),
+                        ui.menu.radio_item(
+                            "Size",
+                            ui.menu.radio_item_indicator("✓"),
+                            value="size"
+                        ),
+                    ]
+                )
+            )
+        )
+    )
+)
+```
+
+## Checkbox Items
+
+```python
+ui.menu.root(
+    ui.menu.trigger(render_=ui.button("View")),
+    ui.menu.portal(
+        ui.menu.positioner(
+            ui.menu.popup(
+                ui.menu.checkbox_item(
+                    "Show Toolbar",
+                    ui.menu.checkbox_item_indicator("✓"),
+                    checked=True
+                ),
+                ui.menu.checkbox_item(
+                    "Show Sidebar",
+                    ui.menu.checkbox_item_indicator("✓"),
+                    checked=False
+                ),
+            )
+        )
+    )
+)
+```
+
+## Props Reference
+
+### Root Props
+
+<ParamField path="open" type="bool">
+  Whether the menu is currently open (controlled)
+</ParamField>
+
+<ParamField path="default_open" type="bool" default="False">
+  Whether the menu is initially open (uncontrolled)
+</ParamField>
+
+<ParamField path="on_open_change" type="EventHandler">
+  Event handler called when the menu is opened or closed
+</ParamField>
+
+<ParamField path="disabled" type="bool" default="False">
+  Whether the component should ignore user interaction
+</ParamField>
+
+<ParamField path="modal" type="bool" default="True">
+  Determines if the menu enters a modal state when open. When true, interaction with the rest of the document is disabled.
+</ParamField>
+
+<ParamField path="loop_focus" type="bool" default="True">
+  Whether to loop keyboard focus back to the first item when the end is reached
+</ParamField>
+
+<ParamField path="orientation" type="Literal['vertical', 'horizontal']" default="vertical">
+  The visual orientation of the menu
+</ParamField>
+
+### High-Level Props
+
+<ParamField path="items" type="list">
+  List of items to display. Can be strings or tuples of (label, on_click_handler).
+</ParamField>
+
+<ParamField path="placeholder" type="str" default="Open Menu">
+  The text to display on the trigger button
+</ParamField>
+
+<ParamField path="close_on_click" type="bool" default="True">
+  Whether to close the menu when an item is clicked
+</ParamField>
+
+### Positioning Props
+
+<ParamField path="side" type="Literal['top', 'right', 'bottom', 'left']" default="bottom">
+  Which side of the anchor to align the popup against
+</ParamField>
+
+<ParamField path="align" type="Literal['start', 'center', 'end']" default="center">
+  How to align the popup relative to the specified side
+</ParamField>
+
+<ParamField path="side_offset" type="int" default="4">
+  Distance between the anchor and the popup in pixels
+</ParamField>
+
+## Implementation Details
+
+From source code at `reflex_ui/components/base/menu.py:557-682`:
+
+- High-level API automatically creates all necessary subcomponents
+- Items can be strings or tuples with event handlers
+- Supports controlled and uncontrolled state management
+- Built on Radix UI primitives for accessibility
+- Automatic keyboard navigation and focus management
